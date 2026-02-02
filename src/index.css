@@ -1,0 +1,288 @@
+:root {
+  --primary: #2563eb;   /* main color */
+  --secondary: #1e293b;
+  --background: #f8fafc;
+  --card: #ffffff;
+  padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background);
+  color: var(--secondary);
+ }
+
+section {
+  min-height: 100vh;
+  padding: 100px 16px;
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; 
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.section-content{
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.section-content > * + * {
+  margin-top: 12px;
+}
+
+section:nth-child(even) {
+  background-color: #eef2ff;
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: var(--primary);
+  text-align: center;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+strong {
+  color: var(--primary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1 svg {
+  margin-right: 10px;
+  vertical-align: middle;
+  color: var(--primary);
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: white;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  height: 80px;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  height: 64px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding:0 24px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--primary);
+  font-weight: bold;
+  display: flex;
+  gap: 24px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--secondary);
+  font-weight: 500;
+  position: relative;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+#contact {
+  padding-bottom: 160px;
+}
+
+.section-title {
+ 
+  gap: 10px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+  max-width: 1000px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.project-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.project-card h3 {
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 20px;
+    height: 64px;
+  }
+
+  .logo {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .navbar ul {
+    position: absolute;
+    top: 64px;
+    right: 16px;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    display: none;
+  }
+
+  .navbar ul.open {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: 16px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .navbar a {
+    font-size: 0.9rem;
+  }
+
+  section {
+    padding: 60px 16px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-card {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .hero-content {
+    transform: translateY(-20px);
+  }
+  
+}
+
+.hero-content {
+  transform: translateY(-40px);
+}
+
+
+.menu-btn {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
